@@ -1,0 +1,26 @@
+Object.assign(window.SCD_EN,{
+ '解析の種類を選んでください':'Choose an analysis type',
+ '下の2つのボタンで切り替えられます。':'Switch between the two options below.',
+ 'グラフで水準・傾向・ばらつきを確認':'Explore level, trend and variability in graphs',
+ 'PND・NAP・Tau・Tau-Uで効果量を確認':'Explore effect sizes with PND, NAP, Tau and Tau-U',
+
+ '日々の効果を，':'Everyday outcomes,','科学的に示す。':'scientifically explored.',
+ '測定を重ねたデータから，変化を読み解く。':'Understand change through repeated observations.',
+ 'Excel・CSVの読み込みから，グラフと効果量の確認まで。':'From Excel or CSV to graphs and effect sizes.',
+ 'ファイルを選んで始める':'Choose a file to begin',
+ '変化を見渡す，シングルケースの視覚分析':'A clearer view of change over time',
+ '図は説明用の模式図です':'Illustrative diagram, not measured data',
+ '準備から結果まで，迷わず進む。':'A clear path from data to results.',
+ 'まずファイルを読み込み，回数・フェーズ・測定値の列を確認します。':'Import your file, then check the observation, phase and outcome columns.',
+ 'Excel（.xlsx・.xls）／ CSV':'Excel (.xlsx, .xls) / CSV',
+ 'ここにファイルをドロップできます':'You can also drop your file here',
+ '① 回数・時間の列':'① Observation / time column',
+ '① 回数・時間の列を表から選択':'Select the observation / time column from the table',
+ '解析に使う3つの列を確認':'Check the three analysis columns',
+ '列名から選ぶか，「表で選ぶ」を押してプレビューを操作します。':'Use the menus, or choose “Select in table” to use the preview.',
+ '表は左右にスクロールできます。':'Swipe left or right to view all columns.',
+ '表で選ぶ':'Select in table','範囲を元に戻す':'Undo range selection','選択を取り消す':'Cancel selection',
+ 'この手法の見方と注意点':'How to interpret this method',
+ 'この指標の定義と注意点':'Definition and interpretation',
+ 'このデータで解析へ進む':'Continue to analysis','データを準備する':'Prepare data','解析へ進む':'Go to analysis'
+});

@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="studio.css?v=20261104d">
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.plot.ly/plotly-3.7.0.min.js"></script>
+  <link rel="stylesheet" href="interface.css?v=20261207">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">メインコンテンツへ</a>
@@ -43,16 +44,16 @@
   <main id="mainContent" class="app-shell">
     <section id="welcomeGuide" class="welcome-guide" aria-labelledby="welcome-heading">
       <div class="welcome-hero"><div>
-        <span class="welcome-overline">RESEARCH, WITH CLARITY.</span>
-        <h2 id="welcome-heading">シングルケース研究を、<br><span>もっと簡単に。</span></h2>
-        <p>データを準備し、解析方法を選ぶだけ。<br>視覚分析から統計解析まで、研究に必要な解析を直感的に実行できます。</p>
-        <div class="welcome-actions"><button id="customDataButton" class="button primary" type="button">自分のファイルで始める</button></div>
+        <span class="welcome-overline">SINGLE-CASE ANALYSIS</span>
+        <h2 id="welcome-heading">日々の効果を，<br><span>科学的に示す。</span></h2>
+        <p>測定を重ねたデータから，変化を読み解く。<br>Excel・CSVの読み込みから，グラフと効果量の確認まで。</p>
+        <div class="welcome-actions"><button id="customDataButton" class="button primary" type="button">ファイルを選んで始める</button></div>
         <p class="welcome-footnote">Excel・CSV対応 · 研究データはブラウザ内で処理します</p>
-      </div><div class="hero-graphic" aria-hidden="true"><span class="graphic-tag">A1 → B1 → A2 → B2</span><svg viewBox="0 0 420 230" fill="none"><path d="M22 18V195H406" stroke="#b6d5c5"/><path d="M118 18V195M213 18V195M308 18V195" stroke="#b6d5c5" stroke-dasharray="4 6"/><polyline points="35,155 53,150 71,158 89,145 107,149" stroke="#2b8a65" stroke-width="2.5"/><circle cx="35" cy="155" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="53" cy="150" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="71" cy="158" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="89" cy="145" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="107" cy="149" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><text x="71" y="220" text-anchor="middle" fill="#587668" font-family="Arial" font-size="12">A1</text><polyline points="130,126 148,113 166,115 184,102 202,106" stroke="#e69b38" stroke-width="2.5"/><circle cx="130" cy="126" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="148" cy="113" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="166" cy="115" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="184" cy="102" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="202" cy="106" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><text x="166" y="220" text-anchor="middle" fill="#587668" font-family="Arial" font-size="12">B1</text><polyline points="225,95 243,88 261,93 279,79 297,81" stroke="#2b8a65" stroke-width="2.5"/><circle cx="225" cy="95" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="243" cy="88" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="261" cy="93" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="279" cy="79" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="297" cy="81" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><text x="261" y="220" text-anchor="middle" fill="#587668" font-family="Arial" font-size="12">A2</text><polyline points="320,65 338,58 356,50 374,37 392,28" stroke="#e69b38" stroke-width="2.5"/><circle cx="320" cy="65" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="338" cy="58" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="356" cy="50" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="374" cy="37" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="392" cy="28" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><text x="356" y="220" text-anchor="middle" fill="#587668" font-family="Arial" font-size="12">B2</text></svg><span class="graphic-note">日々の効果を，科学的に示す</span></div></div>
-      <div class="welcome-purpose-header"><h3>解析は、2つのステップで。</h3><span>Excel・CSVから始める</span></div>
+      </div><div class="hero-graphic" aria-hidden="true"><span class="graphic-tag">A1 → B1 → A2 → B2</span><svg viewBox="0 0 420 230" fill="none"><path d="M22 18V195H406" stroke="#b6d5c5"/><path d="M118 18V195M213 18V195M308 18V195" stroke="#b6d5c5" stroke-dasharray="4 6"/><polyline points="35,155 53,150 71,158 89,145 107,149" stroke="#2b8a65" stroke-width="2.5"/><circle cx="35" cy="155" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="53" cy="150" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="71" cy="158" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="89" cy="145" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="107" cy="149" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><text x="71" y="220" text-anchor="middle" fill="#587668" font-family="Arial" font-size="12">A1</text><polyline points="130,126 148,113 166,115 184,102 202,106" stroke="#e69b38" stroke-width="2.5"/><circle cx="130" cy="126" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="148" cy="113" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="166" cy="115" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="184" cy="102" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="202" cy="106" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><text x="166" y="220" text-anchor="middle" fill="#587668" font-family="Arial" font-size="12">B1</text><polyline points="225,95 243,88 261,93 279,79 297,81" stroke="#2b8a65" stroke-width="2.5"/><circle cx="225" cy="95" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="243" cy="88" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="261" cy="93" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="279" cy="79" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><circle cx="297" cy="81" r="4.5" fill="#2b8a65" stroke="#fff" stroke-width="1.5"/><text x="261" y="220" text-anchor="middle" fill="#587668" font-family="Arial" font-size="12">A2</text><polyline points="320,65 338,58 356,50 374,37 392,28" stroke="#e69b38" stroke-width="2.5"/><circle cx="320" cy="65" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="338" cy="58" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="356" cy="50" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="374" cy="37" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><circle cx="392" cy="28" r="4.5" fill="#e69b38" stroke="#fff" stroke-width="1.5"/><text x="356" y="220" text-anchor="middle" fill="#587668" font-family="Arial" font-size="12">B2</text></svg><span class="graphic-note">変化を見渡す，シングルケースの視覚分析</span><small class="illustration-note">図は説明用の模式図です</small></div></div>
+      <div class="welcome-purpose-header"><h3>準備から結果まで，迷わず進む。</h3><span>Excel・CSVから始める</span></div>
       <div class="welcome-purpose-grid">
-        <article class="welcome-purpose"><span class="purpose-icon" aria-hidden="true">▦</span><span class="step">STEP 1</span><h3>データを準備する</h3><p>Excel・CSVファイルを読み込み、解析に使用する列とデータ範囲を指定します。</p><button id="startPrepButton" class="button primary" type="button">データを準備する →</button></article>
-        <article class="welcome-purpose"><span class="purpose-icon" aria-hidden="true">↗</span><span class="step">STEP 2</span><h3>解析方法を選択・結果を確認する</h3><p>視覚分析または統計解析を選び、グラフや解析結果を確認できます。</p><button id="startAnalysisButton" class="button primary" type="button" disabled aria-disabled="true">解析へ進む →</button><small id="analysisLockNote">STEP 1でデータを準備すると利用できます</small></article>
+        <article class="welcome-purpose"><span class="step">STEP 1</span><h3>データを準備する</h3><p>Excel・CSVファイルを読み込み、解析に使用する列とデータ範囲を指定します。</p><button id="startPrepButton" class="button primary" type="button">データを準備する</button></article>
+        <article class="welcome-purpose"><span class="step">STEP 2</span><h3>解析方法を選択・結果を確認する</h3><p>視覚分析または統計解析を選び、グラフや解析結果を確認できます。</p><button id="startAnalysisButton" class="button primary" type="button" disabled aria-disabled="true">解析へ進む</button><small id="analysisLockNote">STEP 1でデータを準備すると利用できます</small></article>
       </div>
       <section class="research-overview" aria-labelledby="sced-heading">
         <span class="eyebrow">SINGLE-CASE RESEARCH</span>
@@ -66,37 +67,37 @@
     </section>
 
     <nav id="stageNavigation" class="stage-navigation hidden" aria-label="操作ステップ">
-      <button id="navPrepButton" class="stage-button current" type="button"><span>01</span> データを準備</button>
+      <button id="navPrepButton" class="stage-button current" type="button"><span>1</span> データを準備</button>
       <span class="stage-chevron" aria-hidden="true">›</span>
-      <button id="navAnalysisButton" class="stage-button" type="button" disabled><span>02</span> 解析方法・結果を確認</button>
+      <button id="navAnalysisButton" class="stage-button" type="button" disabled><span>2</span> 解析方法・結果を確認</button>
     </nav>
 
     <section id="prepStage" class="workflow-stage hidden" aria-labelledby="data-heading">
       <section class="card workflow-card data-workflow-card">
         <div class="data-step-title"><span class="step">STEP 1</span><h2 id="data-heading">データを準備</h2></div>
-        <div class="upload-line">
-          <label class="file-drop"><input id="fileInput" type="file" accept=".csv,.xlsx,.xls"><strong>ファイルを選択</strong></label>
-          <span class="file-hint">Excel・CSV ／ ドラッグ＆ドロップにも対応</span>
+        <p class="prep-intro">まずファイルを読み込み，回数・フェーズ・測定値の列を確認します。</p><div class="upload-line">
+          <label class="file-drop"><input id="fileInput" type="file" accept=".csv,.xlsx,.xls"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>ファイルを選択</strong></label>
+          <span class="file-hint">Excel（.xlsx・.xls）／ CSV<br>ここにファイルをドロップできます</span>
           <label id="sheetControl" class="field sheet-field hidden"><span>使用シート</span><select id="sheetSelect" data-i18n-skip></select></label>
         </div>
         <div id="globalStatus" class="status neutral hidden" role="status"></div>
         <div id="dataSummary" class="data-summary hidden"></div>
-        <details id="exampleGuide" class="example-guide" open>
+        <details id="exampleGuide" class="example-guide">
           <summary><span>データの並べ方（例）</span></summary>
-          <div class="example-compact"><p>1行目に変数名を入れ、その下に測定データを並べます。</p><div class="table-scroll"><table class="example-mini"><thead><tr><th class="role-time"><span>① 介入数の列</span><strong>回数</strong><small>測定した順番</small></th><th class="role-phase"><span>② フェーズの列</span><strong>時期</strong><small>A1・B1などの時期</small></th><th class="role-value"><span>③ 測定値</span><strong>歩行速度 (m/s)</strong><small>どちらか1列を選択</small></th><th class="role-value"><span>③ 測定値</span><strong>歩幅 (m)</strong><small>どちらか1列を選択</small></th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>0.50</td><td>0.50</td></tr><tr><td>2</td><td>A1</td><td>0.52</td><td>0.51</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>6</td><td>B1</td><td>0.68</td><td>0.64</td></tr><tr><td>11</td><td>A2</td><td>0.80</td><td>0.78</td></tr><tr><td>20</td><td>B2</td><td>1.20</td><td>1.20</td></tr></tbody></table></div><p class="example-caption">一部の行を省略した例です。③は歩行速度・歩幅など、解析する測定値を1列選びます。</p>
+          <div class="example-compact"><p>1行目に変数名を入れ、その下に測定データを並べます。</p><p class="mobile-table-hint">表は左右にスクロールできます。</p><div class="table-scroll"><table class="example-mini"><thead><tr><th class="role-time"><span>① 回数・時間の列</span><strong>回数</strong><small>測定した順番</small></th><th class="role-phase"><span>② フェーズの列</span><strong>時期</strong><small>A1・B1などの時期</small></th><th class="role-value"><span>③ 測定値</span><strong>歩行速度 (m/s)</strong><small>どちらか1列を選択</small></th><th class="role-value"><span>③ 測定値</span><strong>歩幅 (m)</strong><small>どちらか1列を選択</small></th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>0.50</td><td>0.50</td></tr><tr><td>2</td><td>A1</td><td>0.52</td><td>0.51</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>6</td><td>B1</td><td>0.68</td><td>0.64</td></tr><tr><td>11</td><td>A2</td><td>0.80</td><td>0.78</td></tr><tr><td>20</td><td>B2</td><td>1.20</td><td>1.20</td></tr></tbody></table></div><p class="example-caption">一部の行を省略した例です。③は歩行速度・歩幅など、解析する測定値を1列選びます。</p>
           <div class="input-points"><strong>Point：Excel・CSVを準備するとき</strong><ul><li>セルを結合せず、1つのセルに1つの値を入力します。</li><li>数値のセルには単位や注釈を入れず、単位は見出しに記載します。</li><li>1シートに1つの表を置き、表の途中に空行や別の表を挟まないようにします。</li><li>同じフェーズが続く場合も、A1・B1などを各行に入力します。</li></ul><p>参考：<a href="https://www.e-stat.go.jp/estat/html/Notation_method.pdf" target="_blank" rel="noopener noreferrer">総務省「統計表における機械判読可能なデータ作成に関する表記方法」</a></p></div></div>
         </details>
         <section id="preparationControls" class="prep-settings hidden" aria-labelledby="prep-columns-heading">
-          <div class="prep-setting-heading"><h3 id="prep-columns-heading">使用するデータを選択</h3><p>表からも選択できます</p></div>
+          <div class="prep-setting-heading"><h3 id="prep-columns-heading">解析に使う3つの列を確認</h3><p>列名から選ぶか，「表で選ぶ」を押してプレビューを操作します。</p></div>
           <div class="prep-column-grid">
-            <div class="role-control role-time"><label for="timeColumn">① 介入数の列</label><div class="role-input"><select id="timeColumn" data-i18n-skip></select><button class="range-picker" type="button" data-pick-role="timeColumn" aria-label="① 介入数の列を表から選択" aria-pressed="false">選択</button></div><span id="timeRange" class="range-caption" data-i18n-skip></span></div>
-            <div class="role-control role-phase"><label for="phaseColumn">② フェーズの列</label><div class="role-input"><select id="phaseColumn" data-i18n-skip></select><button class="range-picker" type="button" data-pick-role="phaseColumn" aria-label="② フェーズの列を表から選択" aria-pressed="false">選択</button></div><span id="phaseRange" class="range-caption" data-i18n-skip></span></div>
-            <div class="role-control role-value"><label for="dataColumn">③ 測定値</label><div class="role-input"><select id="dataColumn" data-i18n-skip></select><button class="range-picker" type="button" data-pick-role="dataColumn" aria-label="③ 測定値を表から選択" aria-pressed="false">選択</button></div><span id="valueRange" class="range-caption" data-i18n-skip></span></div>
+            <div class="role-control role-time"><label for="timeColumn">① 回数・時間の列</label><div class="role-input"><select id="timeColumn" data-i18n-skip></select><button class="range-picker" type="button" data-pick-role="timeColumn" aria-label="① 回数・時間の列を表から選択" aria-pressed="false">表で選ぶ</button></div><span id="timeRange" class="range-caption" data-i18n-skip></span></div>
+            <div class="role-control role-phase"><label for="phaseColumn">② フェーズの列</label><div class="role-input"><select id="phaseColumn" data-i18n-skip></select><button class="range-picker" type="button" data-pick-role="phaseColumn" aria-label="② フェーズの列を表から選択" aria-pressed="false">表で選ぶ</button></div><span id="phaseRange" class="range-caption" data-i18n-skip></span></div>
+            <div class="role-control role-value"><label for="dataColumn">③ 測定値</label><div class="role-input"><select id="dataColumn" data-i18n-skip></select><button class="range-picker" type="button" data-pick-role="dataColumn" aria-label="③ 測定値を表から選択" aria-pressed="false">表で選ぶ</button></div><span id="valueRange" class="range-caption" data-i18n-skip></span></div>
           </div>
           <p id="preparationFeedback" class="prep-feedback" role="status" aria-live="polite"></p>
         </section>
-        <div class="data-inspection">
-          <section class="preview-table-section"><div class="grid-toolbar"><h3>データのプレビュー</h3><button id="selectAllRowsButton" class="button text-button" type="button">すべての測定を使う</button></div>
+        <div class="selection-tools hidden" id="selectionTools"><span id="selectionModeText" role="status"></span><button id="cancelSelectionButton" type="button" class="button secondary">選択を取り消す</button></div><div class="data-inspection">
+          <section class="preview-table-section"><div class="grid-toolbar"><h3>データのプレビュー</h3><button id="undoSelectionButton" class="button text-button" type="button" disabled>範囲を元に戻す</button><button id="selectAllRowsButton" class="button text-button" type="button">すべての測定を使う</button></div>
             <div id="selectionLabel" class="selection-hint" role="status">セルをドラッグして選択。点線の端をつかむと範囲を移動できます。</div>
             <div data-i18n-aria id="dataGridWrap" class="data-grid-wrap" tabindex="0" aria-label="データのプレビュー。選択モードでは矢印キーで移動、Shiftと矢印で範囲選択、Enterで確定、Escapeで取り消し。" data-i18n-skip><div class="empty-state">ファイルを選択すると、データ表が表示されます。</div></div>
           </section>
@@ -104,7 +105,7 @@
             <div id="preparationSummary" class="preparation-statistics" aria-live="polite"></div>
           </section>
         </div>
-        <div class="prep-continue"><p id="prepValidation" role="status">ファイルを選択して、①〜③を設定してください。</p><button id="applyPreparationButton" class="button primary" type="button" disabled>このデータで解析へ進む →</button></div>
+        <div class="prep-continue"><p id="prepValidation" role="status">ファイルを選択して、①〜③を設定してください。</p><button id="applyPreparationButton" class="button primary" type="button" disabled>このデータで解析へ進む</button></div>
       </section>
     </section>
     <section data-i18n-aria id="referenceStage" data-i18n-skip class="workflow-stage reference-page hidden" aria-label="手法について"></section>
@@ -113,10 +114,13 @@
         <div><span class="step">STEP 2</span><h2>解析方法を選択して，結果を確認</h2><p id="analysisDatasetSummary">準備したデータを使って解析します．</p></div>
         <button id="editPreparationButton" class="button secondary" type="button">データの設定に戻る</button>
       </div>
-      <nav class="analysis-tabs" aria-label="解析機能">
-        <button class="tab active" data-tab="visualPanel" aria-pressed="true" type="button">視覚分析</button>
-        <button class="tab" data-tab="statsPanel" aria-pressed="false" type="button">統計解析</button>
-      </nav>
+      <section class="analysis-choice" aria-labelledby="analysis-choice-heading">
+        <div class="analysis-choice-heading"><h3 id="analysis-choice-heading">解析の種類を選んでください</h3><p>下の2つのボタンで切り替えられます。</p></div>
+        <nav class="analysis-tabs" aria-label="解析機能">
+          <button class="tab active" data-tab="visualPanel" aria-controls="visualPanel" aria-pressed="true" type="button"><span class="analysis-choice-title"><span class="analysis-choice-indicator" aria-hidden="true"></span><strong>視覚分析</strong></span><span class="analysis-choice-description">グラフで水準・傾向・ばらつきを確認</span></button>
+          <button class="tab" data-tab="statsPanel" aria-controls="statsPanel" aria-pressed="false" type="button"><span class="analysis-choice-title"><span class="analysis-choice-indicator" aria-hidden="true"></span><strong>統計解析</strong></span><span class="analysis-choice-description">PND・NAP・Tau・Tau-Uで効果量を確認</span></button>
+        </nav>
+      </section>
     <section id="visualPanel" class="analysis-panel active">
       <section class="card workflow-card settings-card compact-settings-card visual-settings-card">
         <div class="section-heading"><div><span class="step">STEP 2</span><h2>視覚分析の設定</h2></div><div id="visualStatus" class="status neutral">設定待ち</div></div>
@@ -125,7 +129,7 @@
           <label id="visualDirectionWrap" class="field hidden">改善方向<select id="visualDirection"><option value="lower">値が低いほど改善</option><option value="higher">値が高いほど改善</option></select></label>
           <label class="field">表示桁数<input id="visualDigits" type="number" min="0" max="8" value="3"></label>
         </div>
-        <div id="visualComparison" class="control-grid hidden"><label class="field">ベースライン期<select id="visualBaseline"></select></label><label class="field">比較する介入期<select id="visualIntervention"></select></label></div><div id="visualMethodHelp" class="inline-method-help" role="status"></div>
+        <div id="visualComparison" class="control-grid hidden"><label class="field">ベースライン期<select id="visualBaseline"></select></label><label class="field">比較する介入期<select id="visualIntervention"></select></label></div><details class="method-guide"><summary>この手法の見方と注意点</summary><div id="visualMethodHelp" class="inline-method-help"></div></details>
         <div id="visualValidation" class="message hidden"></div>
       </section>
 
@@ -240,7 +244,7 @@
           <label class="field">表示桁数<input id="statsDigits" type="number" min="0" max="8" value="3"></label>
           <label id="tauCorrectionWrap" class="field checkbox-field hidden"><span>ベースライン補正</span><span class="checkbox-line"><input id="tauCorrection" type="checkbox">ベースラインで補正する</span></label>
         </div>
-        <div class="definition-note" id="statsDefinitionNote"></div>
+        <details class="method-guide"><summary>この指標の定義と注意点</summary><div class="definition-note" id="statsDefinitionNote"></div></details>
       </section>
 
       <section class="card workflow-card comparison-card">
@@ -275,11 +279,13 @@
 
   <footer>SCD Analysis Studio · 研究の理解を支える、シンプルな解析環境</footer>
   <script src="js/translations.js?v=20261104d"></script>
-  <script src="js/i18n.js?v=20261104d"></script>
+  <script src="js/interface-translations.js?v=20261207"></script>
+  <script src="js/i18n.js?v=20261207"></script>
   <script src="js/navigation.js?v=20261104d"></script>
   <script src="js/core.js"></script>
   <script src="vendor/pptxgen.bundle.js"></script>
   <script src="js/pptx-export.js"></script>
-  <script src="js/app.js?v=20261104d"></script>
+  <script src="js/app.js?v=20261207"></script>
+<script src="js/interface.js?v=20261207"></script>
 </body>
 </html>

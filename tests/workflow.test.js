@@ -16,6 +16,7 @@ function element(id) {
 }
 const checked = [{ value: '0' }, { value: '1' }];
 const document = {
+  body: {classList: {toggle() {},add() {}},dataset:{}},
   getElementById: element,
   querySelectorAll: selector => selector === '#comparisonChecks input:checked' ? checked : [],
 };

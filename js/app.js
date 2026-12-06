@@ -27,6 +27,7 @@
   };
 
   const state = {
+    selectionUndo: null,
     workbook: null,
     analysisRange: null,
     prepRange: null,
@@ -100,6 +101,8 @@
     state.headers = uniqueHeaders(matrix[0] || [], width);
     state.rows = matrix.slice(1).map(row => Array.from({ length: width }, (_, index) => row?.[index] ?? null));
     state.types = state.headers.map((_, index) => inferColumnType(index));
+    state.selectionUndo=null;
+    document.body.classList.add('has-data');
     state.fileName = fileName;
     state.selection = null;
     state.prepRange={start:0,end:state.rows.length-1};
@@ -177,6 +180,7 @@
     wrap.querySelectorAll('td[data-row]').forEach(cell=>{
       cell.addEventListener('pointerdown',event=>{
         if(event.button!==0)return;
+        if(event.pointerType==='touch'&&!state.activeRole)return;
         const rect=cell.getBoundingClientRect();
         const onEdge=cell.classList.contains('range-mark')&&(event.clientX-rect.left<7||rect.right-event.clientX<7||(cell.classList.contains('range-top')&&event.clientY-rect.top<7)||(cell.classList.contains('range-bottom')&&rect.bottom-event.clientY<7));
         if(onEdge&&!state.activeRole&&!event.shiftKey){
@@ -222,6 +226,7 @@
   function commitSelection() {
     if(!state.activeRole || !state.selection)return;
     const r=state.selection;
+    state.selectionUndo={range:{...state.prepRange},columns:roleIds.map(id=>$(id).value)};
     $(state.activeRole).value=String(r.startCol);
     state.prepRange={start:r.startRow,end:r.endRow};
     state.activeRole=null;state.selection=null;state.dragging=false;state.movingRange=null;
@@ -759,13 +764,16 @@
   async function handleFile(file) {
     try {
       setStatus('globalStatus', '読込中', 'loading');
+      $('fileInput').disabled=true;
       if (!/\.(csv|xlsx|xls)$/i.test(file.name)) throw Error('Excel（.xlsx・.xls）またはCSV（.csv）ファイルを選んでください。');
       if (typeof XLSX === 'undefined') throw Error('読み込みライブラリを取得できません。インターネット接続を確認して再読み込みしてください。');
       const buffer = await file.arrayBuffer();
+      if(!buffer.byteLength) throw Error('ファイルが空です。見出しと測定データを保存してから選択してください。');
       let input=buffer, inputType='array';
       if (/\.csv$/i.test(file.name)) {
         try { input=new TextDecoder('utf-8',{fatal:true}).decode(buffer); }
         catch { input=new TextDecoder('shift-jis').decode(buffer); }
+        if(!input.trim()) throw Error('CSVにデータがありません。');
         inputType='string';
       }
       const workbook = XLSX.read(input, { type: inputType, cellDates: false });
@@ -777,7 +785,7 @@
     } catch (error) {
       setPrepared(false);
       setStatus('globalStatus', '読み込みに失敗しました：' + error.message + ' ファイルが破損・暗号化されていないか確認し、CSVで保存して再試行してください。', 'error');
-    }
+    } finally { $('fileInput').disabled=false; }
   }
 
   function loadSheet(name, fileName = state.baseFileName || state.fileName) {
@@ -890,11 +898,14 @@
     if (!ok) {
       $('statsResults').innerHTML = '<div class="empty-state">データと比較対象を設定すると結果を表示します。</div>';
       $('visualResults').innerHTML = '';
+      // Clear Plotly's cached DOM references before a new dataset is prepared.
+      if(typeof Plotly!=='undefined') Plotly.purge?.('chart');
       $('chart').innerHTML = '';
     }
   }
   function showStage(stage) {
     state.stage=stage;
+    document.body.dataset.stage=stage;
     document.querySelector('.header-actions .reference-link')?.classList.toggle('hidden',stage==='reference');
     $('referenceStage').classList.toggle('hidden',stage!=='reference');
     $('returnAnalysisButton').classList.toggle('hidden',stage!=='reference');
@@ -1019,6 +1030,8 @@
       $('prepChart').innerHTML='<div class="empty-state">'+T('①〜③を設定すると、グラフと記述統計が表示されます。')+'</div>';
       $('prepValidation').textContent=T(e.message);$('applyPreparationButton').disabled=true;
     }
+    document.body.classList.toggle('has-data',state.rows.length>0);
+    if($('undoSelectionButton'))$('undoSelectionButton').disabled=!state.selectionUndo;
     window.SCDI18n?.apply();
   }
   async function showReference(href='reference.html') {
@@ -1043,7 +1056,14 @@
   }
 
   function initializeEvents() {
-    $('fileInput').addEventListener('change', event => { const file = event.target.files[0]; if (file) handleFile(file); });
+    $('cancelSelectionButton').addEventListener('click',()=>{cancelSelection();$('preparationControls').scrollIntoView({block:'center'});});
+    $('undoSelectionButton').addEventListener('click',()=>{
+      if(!state.selectionUndo)return;
+      const previous=state.selectionUndo;state.prepRange=previous.range;
+      roleIds.forEach((id,i)=>$(id).value=previous.columns[i]);
+      state.selectionUndo=null;cancelSelection();setPrepared(false);updatePreparationSummary();
+    });
+    $('fileInput').addEventListener('change', event => { const file = event.target.files[0]; if (file) handleFile(file); event.target.value=''; });
     $('customDataButton').addEventListener('click',()=>{showStage('prep');$('fileInput').click();});
     $('startPrepButton').addEventListener('click',()=>showStage('prep'));
     $('startAnalysisButton').addEventListener('click',()=>{if(state.prepared)showStage('analysis');});
@@ -1086,7 +1106,7 @@
     document.addEventListener('click',e=>{
       const link=e.target.closest('a[href]');if(!link)return;
       const href=link.getAttribute('href');
-      if(href.startsWith('reference.html')){if(link.closest('.research-methods'))return;e.preventDefault();showReference(href);}
+      if(href.startsWith('reference.html')){e.preventDefault();showReference(href);}
       else if(href==='index.html'){e.preventDefault();showStage(state.prepared?'analysis':'prep');}
     });
     $('returnAnalysisButton').addEventListener('click',()=>showStage(state.prepared?'analysis':'prep'));

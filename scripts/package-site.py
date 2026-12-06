@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parent.parent
 output = root / 'dist'
 output.mkdir(exist_ok=True)
-files = ['index.html', 'reference.html', 'styles.css', 'studio.css', 'sitemap.xml']
+files = ['index.html', 'reference.html', 'styles.css', 'studio.css', 'interface.css', 'sitemap.xml']
 files += [path.name for path in root.glob('google*.html')]
 for name in files:
     shutil.copy2(root / name, output / name)
